@@ -22,9 +22,13 @@ To prevent this, copy and paste the following into your `package.json`:
 ***
 ### ANDROID and IOS - IMPORTANT NOTE:
 Requirements to work with **Android Devices**:
+* Follow all instructions and setup **Cordova** - https://ionicframework.com/docs/developing/android 
 * Java SE Development Kit 8 - https://www.oracle.com/java/technologies/javase-jdk8-downloads.html
 * Android Studio is required to setup the emulator - https://developer.android.com/studio#downloads
 
 Requirements to work with **IOS Devices**:
-*
+
 ***
+
+## Developing on the web
+* `ionic serve`
