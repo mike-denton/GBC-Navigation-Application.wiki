@@ -1,0 +1,84 @@
+Angular was used to create the prototype, later Ionic was integrated for cross-platform mobile development
+
+## Code Overview 
+
+```html
+<!-- example taken from the c-building-floor2.page.html-->
+
+<!-- place image within canvas -->
+<img
+   id="floor"
+   #image
+   class="img"
+   draggable="false"
+   src="assets/images/cBuildingFloor2.png"
+   alt="C Building Second Floor"
+   usemap="#cBuildingFloor2-map"
+  (load)="handleMouseMove();handleMapResize()"
+/>
+
+<!-- portion of the map -->
+<map name="cBuildingFloor2-map" id="map_id" #areaMap>
+
+<!-- to display the map -->
+<canvas id="mapCanvas" #canvasEl width="839" height="651"></canvas>
+```
+Every HTML page has this similar portions of this code, this must be consistent with others to prevent other issues.
+***
+Every **.ts** file has the following code, copy/paste these if needed and end of the file and remove when updating the app
+
+```javascript
+// builds a co-ordinate list and display on screen ** debugging
+public handleMouseMove() {
+   var img = document.getElementById("floor");
+   var coords = document.getElementById("coords");
+   img.addEventListener("mousemove", function(event) {
+     console.log("mouse move");
+     coords.innerHTML = "x: " + event.offsetX + " y: " + event.offsetY;
+   });
+}
+```
+This code displays the X,Y coordinates on top of the header to easily draw the paths.
+
+```javascript
+
+  // onload, scales the map area cor-ordinates based on screen width
+  public handleMapResize() {
+    var ImageMap = function(map) {
+        console.log("scaling area maps..");
+        var n,
+          areas = map.getElementsByTagName("area"),
+          len = areas.length,
+          coords = [],
+            previousWidth = window.innerWidth // image original width replace with window.innerWidth when working on desktop
+        for (n = 0; n < len; n++) {
+          coords[n] = areas[n].coords.split(",");
+        }
+        this.resize = function() {
+          var n,
+            m,
+            clen,
+            x = document.body.clientWidth / previousWidth;
+          for (n = 0; n < len; n++) {
+            clen = coords[n].length;
+            for (m = 0; m < clen; m++) {
+              coords[n][m] *= x;
+            }
+            areas[n].coords = coords[n].join(",");
+          }
+          previousWidth = document.body.clientWidth;
+          return true;
+        };
+        window.onresize = this.resize;
+      },
+      imageMap = new ImageMap(document.getElementById("map_id"));
+    imageMap.resize();
+  }
+```
+Resizes the image based on the canvas size, avoid modifying.
+
+```javascript
+previousWidth = 839 // image original width replace with window.innerWidth when working on desktop
+```
+It is important to note that to whether working on Desktop or Mobile to replace otherwise the paths will not properly work
+
