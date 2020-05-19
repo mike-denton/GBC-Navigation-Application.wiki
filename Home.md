@@ -27,7 +27,12 @@ Requirements to work with **Android Devices**:
 * Android Studio is required to setup the emulator - https://developer.android.com/studio#downloads
 
 Requirements to work with **IOS Devices**:
+* Xcode (Available only for Apple devices)
+* Follow all instructions and setup **Cordova** - https://ionicframework.com/docs/developing/ios#running-with-the-ionic-cli
 
+To check if IOS and Android requirements are met:
+* `ionic cordova requirements android`
+* `ionic cordova requirements ios`
 ***
 
 ## Developing on the web
