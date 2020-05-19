@@ -80,5 +80,26 @@ Resizes the image based on the canvas size, avoid modifying.
 ```javascript
 previousWidth = 839 // image original width replace with window.innerWidth when working on desktop
 ```
-It is important to note that to whether working on Desktop or Mobile to replace otherwise the paths will not properly work
+It is important to note that whether working on Desktop or Mobile to replace otherwise screen interaction will not properly work
 
+***
+
+## Programmatically Styling
+**NOTE: Debug through browser console to determine element id, tag-name, etc**
+
+Issues with styling Ionic picker elements without its HTML counterpart will be required programmatically styled elements by retrieving its tag name and indices depending on the case
+
+```javascript
+// code from home.page.ts 
+// within function async dBuildingFloorsPicker()
+
+   let picker = await this.pickerCtrl.create(floors);
+   picker.present();
+   setTimeout(function () {
+     document.getElementsByTagName("button")[3].disabled = true;
+     document.getElementsByTagName("button")[5].disabled = true;
+     document.getElementsByTagName("button")[3].style.color = "grey";
+     document.getElementsByTagName("button")[5].style.color = "grey";
+   }, 0);
+```
+A **setTimeout** function enables the styling before/after loading the Ionic element
