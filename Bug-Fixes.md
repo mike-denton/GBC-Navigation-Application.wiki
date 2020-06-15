@@ -30,3 +30,11 @@ android:theme="@style/Theme.Bg"
 ```
 
 * Now rebuild your application and see the results!
+
+### Before Bug Fix
+![Before Bug Fix]
+(https://github.com/mike-denton/GBC-Navigation-Application/blob/release1.1.2/init_screen_demo/before.gif)
+
+### After Bug Fix
+![After Bug Fix]
+(https://github.com/mike-denton/GBC-Navigation-Application/blob/release1.1.2/init_screen_demo/after.gif)
