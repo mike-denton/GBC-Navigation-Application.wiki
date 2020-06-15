@@ -22,7 +22,7 @@
     </style>
 </resources>
 ```
-* Navigate to `/platforms/android/app/src/main` open "AndroidManifest.xml" find `android:theme` in the file and replace it with the following code.
+* Navigate to `/platforms/android/app/src/main` open "AndroidManifest.xml" find `android:theme="@android:style/Theme.DeviceDefault.NoActionBar"` in the file and replace it with the following code.
 
 **AndroidManifest.xml**
 ```xml
