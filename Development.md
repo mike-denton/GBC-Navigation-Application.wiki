@@ -145,3 +145,13 @@ Issues with styling Ionic picker elements without its HTML counterpart will be r
    }, 0);
 ```
 A **setTimeout** function enables the styling before/after loading the Ionic element
+
+## Emulators
+
+* Android Emulator - https://developer.android.com/studio/run/emulator
+* IOS Emulator - https://developer.apple.com/documentation/xcode/running_your_app_in_the_simulator_or_on_a_device
+
+## Compiling the final Product
+
+* Android & IOS Deploying - https://ionicframework.com/docs/v3/intro/deploying/
+* Android & IOS Publishing - https://ionicframework.com/docs/v1/guide/publishing.html
